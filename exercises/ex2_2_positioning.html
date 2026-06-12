@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 2.2: CSS Positioning — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .scroll-wrapper {
+      height: 1200px;
+      margin: 1.5rem 0;
+    }
+    
+    .demo-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 320px;
+      border: 2px dashed var(--border-color);
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.01);
+      padding: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .box {
+      width: 90px;
+      height: 90px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: var(--r-sm);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    
+    .box-static {
+      position: static;
+      background: var(--blue);
+    }
+    
+    .box-relative {
+      position: relative;
+      top: 20px;
+      left: 30px;
+      background: var(--green);
+    }
+    
+    .box-absolute {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--red);
+    }
+    
+    .box-fixed {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--violet);
+      z-index: 1000;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    
+    .box-sticky {
+      position: sticky;
+      top: 80px; /* Account for navbar sticky */
+      background: var(--amber);
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 2: Box Model & Positioning</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 2.2: CSS Positioning Showcase</h1>
+    </header>
+
+    <div class="grid-2" style="align-items: start;">
+      <div>
+        <div class="card">
+          <h2>Viewport Sandbox</h2>
+          <p style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">Scroll down to inspect the sticky and fixed box behaviors!</p>
+          
+          <div class="demo-container">
+            <div class="box box-static">Static</div>
+            <div class="box box-relative">Relative</div>
+            <div class="box box-absolute">Absolute</div>
+          </div>
+          
+          <div class="box box-sticky">Sticky</div>
+          
+          <div style="margin-top: 300px; padding: 2rem; background: rgba(255,255,255,0.02); border-radius: var(--r-sm);">
+            <p><strong>Scroll Test Area:</strong> As you scroll, the yellow <strong>Sticky</strong> element will attach to the top edge once it hits the viewport limit, and the purple <strong>Fixed</strong> element will remain pinned at the bottom-right corner of your browser screen.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <div class="card">
+          <h2>Positioning Behaviors</h2>
+          <table class="specificity-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Behavior Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color: var(--blue);">Static</strong></td>
+                <td>Default position. Flows in normal document order. Ignored by offsets (`top`, `left`, etc.).</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--green);">Relative</strong></td>
+                <td>Remains in document flow, but can be visually shifted relative to its original coordinate.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--red);">Absolute</strong></td>
+                <td>Removed from document flow. Positioned relative to the nearest parent container that has relative or absolute positioning.</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--violet);">Fixed</strong></td>
+                <td>Removed from document flow. Positioned relative to the viewport (remains fixed on screen during scrolling).</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--amber);">Sticky</strong></td>
+                <td>Acts like a relative element until it reaches a specific offset index, where it pins and behaves as fixed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div class="box box-fixed">Fixed</div>
+
+    <div class="scroll-wrapper"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

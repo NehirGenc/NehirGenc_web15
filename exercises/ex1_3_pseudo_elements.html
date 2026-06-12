@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 1.3: Pseudo-classes & Pseudo-elements — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .list-box {
+      max-width: 600px;
+      margin: 1.5rem auto;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+      padding: 2.5rem;
+    }
+    
+    .list-box ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    
+    .list-box li {
+      padding: 12px 18px;
+      margin: 8px 0;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--r-sm);
+      color: var(--text-main);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    /* 1. Style the first item with a different background color */
+    .list-box li:first-child {
+      background-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: var(--indigo);
+    }
+    
+    /* 2. Make the last item have a different border */
+    .list-box li:last-child {
+      border: 2px dashed var(--amber) !important;
+    }
+    
+    /* 3. Style odd-numbered items with one background color and even-numbered with another */
+    .list-box li:nth-child(odd) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+    .list-box li:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* 4. Make the third item and every third item after it bold */
+    .list-box li:nth-child(3n) {
+      font-weight: 700;
+      color: var(--text-white);
+    }
+    
+    /* 5. Add quotation marks to the beginning and end using pseudo-elements */
+    .list-box li::before {
+      content: "“";
+      color: var(--indigo);
+      font-size: 1.25rem;
+      margin-right: 4px;
+      font-weight: bold;
+    }
+    .list-box li::after {
+      content: "”";
+      color: var(--indigo);
+      font-size: 1.25rem;
+      margin-left: 4px;
+      font-weight: bold;
+    }
+    
+    /* 6. Make the first letter of each list item larger */
+    .list-box li::first-letter {
+      font-size: 1.3em;
+      font-weight: 800;
+      color: var(--violet);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 1: Fundamentals</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 1.3: Pseudo-classes & Pseudo-elements</h1>
+    </header>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Live Preview List</h2>
+        <div class="list-box">
+          <ul>
+            <li>First item in the list</li>
+            <li>Second item in the list</li>
+            <li>Third item in the list</li>
+            <li>Fourth item in the list</li>
+            <li>Fifth item in the list</li>
+            <li>Sixth item in the list</li>
+            <li>Seventh item in the list</li>
+            <li>Eighth item in the list</li>
+            <li>Ninth item in the list</li>
+            <li>Tenth item in the list</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Used Selectors Breakdown</h2>
+        <p>This layout uses structural pseudo-classes and typographic pseudo-elements:</p>
+        
+        <table class="specificity-table" style="margin-top: 1rem;">
+          <thead>
+            <tr>
+              <th>Selector</th>
+              <th>Styling Applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>:first-child</code></td>
+              <td>Indigo background tint & border for Item 1</td>
+            </tr>
+            <tr>
+              <td><code>:last-child</code></td>
+              <td>Dashed Amber border for Item 10</td>
+            </tr>
+            <tr>
+              <td><code>:nth-child(odd/even)</code></td>
+              <td>Alternating rows background patterns</td>
+            </tr>
+            <tr>
+              <td><code>:nth-child(3n)</code></td>
+              <td>Bold text for Items 3, 6, and 9</td>
+            </tr>
+            <tr>
+              <td><code>::first-letter</code></td>
+              <td>Enlarges the first letter of each item</td>
+            </tr>
+            <tr>
+              <td><code>::before / ::after</code></td>
+              <td>Adds custom quote marks ("...") around the items</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

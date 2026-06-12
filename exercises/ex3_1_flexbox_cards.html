@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3.1: Flexbox Cards — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* Flexbox Card Grid Layout */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 1.5rem 0;
+    }
+    
+    .card-item {
+      flex: 1 1 calc(33.333% - 20px);
+      min-width: calc(33.333% - 20px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    
+    .card-item:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+    
+    .card-header {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+      color: var(--text-white);
+      padding: 1.25rem;
+    }
+    
+    .card-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-white);
+    }
+    
+    .card-image {
+      height: 180px;
+      background: #0d1117;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+    
+    .card-image::after {
+      content: 'IMG';
+      font-family: var(--font-mono);
+      font-weight: bold;
+      color: rgba(255,255,255,0.05);
+      font-size: 5rem;
+      position: absolute;
+      z-index: 1;
+    }
+    
+    .card-content {
+      padding: 1.25rem;
+      flex-grow: 1; /* Pushes the footer to the bottom */
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .card-footer {
+      background: rgba(9, 13, 22, 0.4);
+      padding: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    /* Media Queries */
+    @media (max-width: 900px) {
+      .card-item {
+        flex: 1 1 calc(50% - 20px);
+        min-width: calc(50% - 20px);
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .card-item {
+        flex: 1 1 100%;
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 3: Flexbox Layout</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 3.1: Flexbox Card Layout</h1>
+    </header>
+
+    <div class="cards-container">
+      
+      <!-- Card 1 -->
+      <div class="card-item">
+        <div class="card-header">
+          <h3>Web Design Basics</h3>
+        </div>
+        <div class="card-image" style="background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 80%);"></div>
+        <div class="card-content">
+          <p>This is standard content. In this layout, all cards share equal height regardless of the text length inside them.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Web Development</span>
+          <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.78rem;">Details</button>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="card-item">
+        <div class="card-header">
+          <h3>Flexbox Strengths</h3>
+        </div>
+        <div class="card-image" style="background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 80%);"></div>
+        <div class="card-content">
+          <p>This card has more content to demonstrate alignment behavior. Observe how the footer below remains aligned with the other cards on this row.</p>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Extra detail: <code>flex-grow: 1</code> makes the content container fill all remaining space, anchoring the footer.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Layout Engine</span>
+          <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.78rem;">Details</button>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="card-item">
+        <div class="card-header">
+          <h3>Responsive Breaking</h3>
+        </div>
+        <div class="card-image" style="background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 80%);"></div>
+        <div class="card-content">
+          <p>Resize your browser screen to watch cards break into 2 columns on tablets, and 1 column on mobiles.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Media Queries</span>
+          <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.78rem;">Details</button>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

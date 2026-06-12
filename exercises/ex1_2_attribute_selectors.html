@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 1.2: Attribute Selectors — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .form-box {
+      max-width: 500px;
+      margin: 1.5rem auto;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+    }
+    
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Attribute Selectors Styling */
+    /* 1. All inputs with type attribute */
+    [type] {
+      width: 100%;
+      background: rgba(9, 13, 22, 0.6);
+      border: 1px solid var(--border-color);
+      color: var(--text-white);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      border-radius: var(--r-sm);
+      outline: none;
+      transition: var(--transition);
+    }
+    [type]:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.15);
+    }
+    
+    /* 2. Specific email type selector */
+    [type="email"] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 40px;
+    }
+    
+    /* 3. Specific password type selector */
+    [type="password"] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 40px;
+    }
+    
+    /* 4. Class containing the word "username" */
+    [class~="username"] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 40px;
+    }
+    
+    /* Link styling */
+    .link-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .link-box a {
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+    }
+    
+    /* 5. Links to PDF files */
+    [href$=".pdf"] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ef4444'%3E%3Cpath d='M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V8H10c.83 0 1.5.67 1.5 1.5zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V8h2.5c.83 0 1.5.67 1.5 1.5v2zm4-2.5H19v1h1.5v1.5H19v2h-1.5V8h3v1.5zM9 10h1V9H9v1zm4.5 2.5h1v-3h-1v3z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: 20px;
+      padding-left: 28px;
+    }
+    [href$=".pdf"]:hover {
+      color: var(--red);
+      text-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+    }
+    
+    /* 6. Links to HTTPS sites */
+    [href^="https"] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'%3E%3Cpath d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l7.59-7.59L19 7l-9 9z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: 20px;
+      padding-left: 28px;
+    }
+    [href^="https"]:hover {
+      color: var(--green);
+      text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 1: Fundamentals</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 1.2: Attribute Selectors</h1>
+    </header>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Styled Form Preview</h2>
+        <div class="form-box">
+          <form onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="email">Email address (styled with <code>[type="email"]</code>)</label>
+              <input type="email" id="email" placeholder="Enter email address...">
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Password (styled with <code>[type="password"]</code>)</label>
+              <input type="password" id="password" placeholder="Enter password...">
+            </div>
+            
+            <div class="form-group">
+              <label for="username">Username (styled with class matcher <code>[class~="username"]</code>)</label>
+              <input type="text" id="username" class="form-control username" placeholder="Enter username...">
+            </div>
+          </form>
+
+          <div class="link-box">
+            <label style="font-size: 0.88rem; font-weight: 500; color: var(--text-muted);">Dynamic Links:</label>
+            <a href="document.pdf">Download Document (styled with <code>[href$=".pdf"]</code>)</a>
+            <a href="https://example.com" target="_blank" rel="noopener">Secure Connection (styled with <code>[href^="https"]</code>)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Key Attribute Selectors</h2>
+        <p>Attribute selectors target elements based on the presence or value of attributes:</p>
+        
+        <table class="specificity-table">
+          <thead>
+            <tr>
+              <th>Pattern</th>
+              <th>Selector</th>
+              <th>Targets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Presence</td>
+              <td><code>[type]</code></td>
+              <td>All inputs with type set</td>
+            </tr>
+            <tr>
+              <td>Exact Match</td>
+              <td><code>[type="email"]</code></td>
+              <td>Inputs with type exactly "email"</td>
+            </tr>
+            <tr>
+              <td>Word Contains</td>
+              <td><code>[class~="username"]</code></td>
+              <td>Classes containing the word "username"</td>
+            </tr>
+            <tr>
+              <td>Starts With</td>
+              <td><code>[href^="https"]</code></td>
+              <td>Anchor tags with links starting with https</td>
+            </tr>
+            <tr>
+              <td>Ends With</td>
+              <td><code>[href$=".pdf"]</code></td>
+              <td>Anchor tags with links ending in .pdf</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

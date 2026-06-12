@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 7.1: Theme Switcher — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* CSS Variables Custom Themes */
+    :root {
+      /* Default Light Theme */
+      --theme-bg: #f8fafc;
+      --theme-surface: #ffffff;
+      --theme-text: #0f172a;
+      --theme-text-sec: #475569;
+      --theme-border: rgba(99, 102, 241, 0.2);
+      --theme-primary: #4f46e5; /* Indigo */
+      --theme-secondary: #0d9488; /* Teal */
+    }
+    
+    [data-theme="dark"] {
+      --theme-bg: #090d16;
+      --theme-surface: rgba(17, 24, 39, 0.7);
+      --theme-text: #f3f4f6;
+      --theme-text-sec: #9ca3af;
+      --theme-border: rgba(99, 102, 241, 0.15);
+      --theme-primary: #818cf8;
+      --theme-secondary: #2dd4bf;
+    }
+    
+    [data-theme="colorful"] {
+      --theme-bg: #31108f;
+      --theme-surface: #1e1b4b;
+      --theme-text: #ffffff;
+      --theme-text-sec: #c084fc;
+      --theme-border: rgba(192, 132, 252, 0.3);
+      --theme-primary: #ec4899; /* Pink */
+      --theme-secondary: #eab308; /* Yellow */
+    }
+    
+    /* Layout styling utilizing theme variables */
+    .theme-sandbox {
+      background-color: var(--theme-bg);
+      color: var(--theme-text);
+      border: 1px solid var(--theme-border);
+      border-radius: var(--r-md);
+      padding: 2.5rem;
+      margin: 1.5rem 0;
+      transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+    }
+    
+    .theme-sandbox h2 {
+      color: var(--theme-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .theme-sandbox p {
+      color: var(--theme-text-sec);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Option selector UI */
+    .theme-options {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .theme-opt-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--r-sm);
+      border: 2px solid var(--theme-border);
+      background: var(--theme-surface);
+      color: var(--theme-text);
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+    
+    .theme-opt-btn.active {
+      border-color: var(--theme-primary);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+    }
+    
+    .themed-card {
+      background: var(--theme-surface);
+      border: 1px solid var(--theme-border);
+      padding: 1.5rem;
+      border-radius: var(--r-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 7: Advanced CSS</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 7.1: CSS Variables Theme Switcher</h1>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2>Select a Color Profile Theme:</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted); font-size: 0.9rem;">The options below redefine core CSS variables immediately, changing the visual background and text details of the sandbox card below.</p>
+      
+      <div class="theme-options">
+        <button class="theme-opt-btn active" data-set-theme="light">Light Theme</button>
+        <button class="theme-opt-btn" data-set-theme="dark">Dark Theme</button>
+        <button class="theme-opt-btn" data-set-theme="colorful">Colorful Theme</button>
+      </div>
+    </div>
+
+    <!-- Themed Sandbox Area -->
+    <div class="theme-sandbox" id="themeSandbox">
+      <h2>Theme Sandbox Container</h2>
+      <p>This panel uses CSS variables to style its backgrounds, borders, headers, paragraphs, and buttons. Notice how the primary branding color and backgrounds change seamlessly when clicking the options above.</p>
+      
+      <div class="themed-card">
+        <h3 style="color: var(--theme-secondary); font-size: 1.1rem; margin-bottom: 0.5rem;">Nested Themed Card</h3>
+        <p style="margin: 0; font-size: 0.88rem;">Even child elements adapt dynamically due to CSS inheritance of custom property variables.</p>
+      </div>
+      
+      <button class="btn btn-primary" style="margin-top: 1.5rem; background: var(--theme-primary); border-color: var(--theme-primary);">Primary Action</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeOptBtns = document.querySelectorAll('.theme-opt-btn');
+    const themeSandbox = document.getElementById('themeSandbox');
+    
+    const applyTheme = (themeName) => {
+      // Set attribute on the sandbox div
+      themeSandbox.setAttribute('data-theme', themeName);
+      
+      // Update active option button states
+      themeOptBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-set-theme') === themeName) {
+          btn.classList.add('active');
+        }
+      });
+      
+      localStorage.setItem('sandbox-theme', themeName);
+    };
+    
+    themeOptBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedTheme = btn.getAttribute('data-set-theme');
+        applyTheme(selectedTheme);
+      });
+    });
+    
+    // Check local storage or defaults to light theme
+    const storedTheme = localStorage.getItem('sandbox-theme') || 'light';
+    applyTheme(storedTheme);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3.2: Flexbox Navbar — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* Demo Navbar Styles */
+    .nav-demo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      border-radius: var(--r-md);
+      position: relative;
+    }
+    
+    .nav-menu {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    
+    .nav-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .nav-menu a:hover, .nav-menu a.active {
+      color: var(--text-white);
+    }
+    
+    /* Hamburger Icon */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    
+    .hamburger span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background: var(--text-main);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+    
+    /* Responsive menu */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(9, 13, 22, 0.95);
+        border: 1px solid var(--border-color);
+        border-radius: var(--r-sm);
+        padding: 1.5rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 8px;
+        z-index: 50;
+      }
+      
+      .nav-menu.active {
+        display: flex;
+      }
+      
+      /* Hamburger animations */
+      .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 3: Flexbox Layout</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 3.2: Flexbox Navbar</h1>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2>Interactive Navigation Bar Sandbox</h2>
+      <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">Minimize your browser window width to see the menu automatically collapse into a hamburger icon.</p>
+      
+      <div class="nav-demo-bar">
+        <a class="logo" href="#">Brand<span>Logo</span></a>
+        
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        
+        <div class="hamburger" id="hamburgerBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Flexbox Navbar Implementation Mechanics</h2>
+      <p>This layout uses the following core properties:</p>
+      <ul class="math-list" style="margin-top: 1rem;">
+        <li><span><code>display: flex;</code></span><span>Turns the container into a flexbox layout, aligning children in a row by default.</span></li>
+        <li><span><code>justify-content: space-between;</code></span><span>Pushes the Brand Logo to the left edge and the Nav Menu to the right edge.</span></li>
+        <li><span><code>align-items: center;</code></span><span>Vertically centers the Brand Logo, links, and the hamburger toggle.</span></li>
+        <li><span><code>flex-direction: column;</code></span><span>Used on mobile viewports to stack navigation list items vertically.</span></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    
+    hamburgerBtn.addEventListener('click', () => {
+      hamburgerBtn.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

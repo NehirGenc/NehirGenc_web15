@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 6.2: CSS Animations — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* Grid system for animations */
+    .animation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 1.5rem 0;
+    }
+    
+    .anim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 240px;
+      text-align: center;
+    }
+    
+    .anim-card h3 {
+      font-size: 1.05rem;
+      color: var(--text-white);
+      margin-bottom: 1rem;
+    }
+    
+    .demo-zone {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 120px;
+      width: 100%;
+      position: relative;
+    }
+    
+    /* 1. Loading Spinner Animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(99,102,241,0.1);
+      border-top: 5px solid var(--indigo);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    /* 2. Pulsing Badge Animation */
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { transform: scale(1.15); opacity: 0.8; box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .badge-parent {
+      position: relative;
+      font-size: 2rem;
+    }
+    .pulse-badge {
+      position: absolute;
+      top: -2px;
+      right: -8px;
+      background: var(--red);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-dark);
+      animation: pulse 1.5s infinite;
+    }
+    
+    /* 3. Typing Text Effect */
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    .typing-container {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid var(--indigo);
+      width: 0;
+      animation: 
+        typing 3.5s steps(30, end) infinite alternate,
+        blink 0.75s step-end infinite;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--indigo);
+      font-weight: bold;
+    }
+    
+    /* 4. Animated Progress Bar */
+    @keyframes progress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .progress-track {
+      width: 80%;
+      height: 12px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo) 0%, var(--violet) 100%);
+      animation: progress 4s ease-in-out infinite alternate;
+    }
+    
+    /* 5. Bouncing Element */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+      50% { transform: translateY(-40px); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+    }
+    .bouncing-ball {
+      width: 36px;
+      height: 36px;
+      background: var(--violet);
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(139,92,246,0.3);
+      animation: bounce 1.8s infinite;
+    }
+    
+    /* 6. Fade-in & Slide-up (Staggered Delays via Script) */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-sm);
+      padding: 0.5rem 1rem;
+      margin: 0.25rem 0;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+    }
+    
+    /* Pause helper class */
+    .paused * {
+      animation-play-state: paused !important;
+    }
+    
+    /* Respect prefers-reduced-motion media query */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    
+    @media (max-width: 900px) {
+      .animation-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .animation-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 6: Transitions & Animations</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 6.2: CSS Animation Showcase</h1>
+    </header>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">This page showcases 6 keyframe animations built with custom bezier timing models.</p>
+      <button class="btn btn-outline" id="toggleAnimBtn">Pause Animations</button>
+    </div>
+
+    <!-- Animation Grid container -->
+    <div class="animation-grid" id="animationContainer">
+      
+      <!-- Spinner -->
+      <div class="anim-card">
+        <h3>Loading Spinner</h3>
+        <div class="demo-zone">
+          <div class="spinner"></div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Linear infinite rotation</p>
+      </div>
+      
+      <!-- Pulsing Badge -->
+      <div class="anim-card">
+        <h3>Pulsing Notification Badge</h3>
+        <div class="demo-zone">
+          <div class="badge-parent">
+            🔔
+            <span class="pulse-badge"></span>
+          </div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Scale & box-shadow pulse</p>
+      </div>
+      
+      <!-- Typing Text -->
+      <div class="anim-card">
+        <h3>Typing Text Effect</h3>
+        <div class="demo-zone">
+          <div class="typing-container">const user = 'Nehir';</div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Steps widths & cursor blink</p>
+      </div>
+      
+      <!-- Progress Bar -->
+      <div class="anim-card">
+        <h3>Animated Progress Bar</h3>
+        <div class="demo-zone">
+          <div class="progress-track">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Alternate ease width sweep</p>
+      </div>
+      
+      <!-- Bouncing Element -->
+      <div class="anim-card">
+        <h3>Bouncing Element</h3>
+        <div class="demo-zone">
+          <div class="bouncing-ball"></div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Custom physics bezier curve</p>
+      </div>
+      
+      <!-- Staggered Fade-in -->
+      <div class="anim-card">
+        <h3>Fade-in &amp; Slide-up</h3>
+        <div class="demo-zone" style="flex-direction: column; justify-content: center; height: 120px;">
+          <div class="fade-item">JavaScript</div>
+          <div class="fade-item">Python</div>
+          <div class="fade-item">C++</div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Staggered animations delay</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggleAnimBtn = document.getElementById('toggleAnimBtn');
+    const animationContainer = document.getElementById('animationContainer');
+    
+    toggleAnimBtn.addEventListener('click', () => {
+      animationContainer.classList.toggle('paused');
+      
+      if (animationContainer.classList.contains('paused')) {
+        toggleAnimBtn.textContent = 'Play Animations';
+      } else {
+        toggleAnimBtn.textContent = 'Pause Animations';
+      }
+    });
+    
+    // Apply staggered delays to fade-in list items
+    const fadeItems = document.querySelectorAll('.fade-item');
+    fadeItems.forEach((item, index) => {
+      item.style.animationDelay = `${index * 0.3}s`;
+    });
+  </script>
+
+</body>
+</html>

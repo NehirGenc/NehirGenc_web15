@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercises 15: Advanced CSS Dashboard — Nehir Genç</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 2rem;
+    }
+    
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-lg);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chapter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--indigo) 0%, var(--violet) 100%);
+    }
+    
+    .chapter-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
+      transform: translateY(-5px);
+    }
+    
+    .chapter-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+    
+    .chapter-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    
+    .chapter-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    
+    .exercise-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .exercise-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--r-sm);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .exercise-link:hover {
+      background: var(--indigo-glow);
+      border-color: var(--indigo);
+      color: var(--text-white);
+      transform: translateX(4px);
+    }
+    
+    .exercise-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--indigo);
+      font-weight: bold;
+    }
+
+    .student-badge-grid {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .student-badge {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-sm);
+      padding: 0.5rem 1rem;
+      font-size: 0.88rem;
+    }
+    .student-badge strong {
+      color: var(--indigo);
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="#">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 1.5rem;">
+    <header class="page-header" style="padding: 2.5rem 0 1.5rem;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Web Services Design with Computer Graphics</span>
+      <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Exercises 15 — Advanced CSS &amp; Grid</h1>
+      <p style="font-size: 1rem;">A comprehensive portfolio mapping 14 advanced CSS exercises covering layouts, selectors, fluid variables, and keyframe animations.</p>
+      
+      <div class="student-badge-grid">
+        <div class="student-badge">Student: <strong>Nehir Genç</strong></div>
+        <div class="student-badge">Album Number: <strong>52925</strong></div>
+        <div class="student-badge">University: <strong>WSEI University</strong></div>
+        <div class="student-badge">Year/Semester: <strong>1st Year / 2nd Semester</strong></div>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      
+      <!-- Chapter 1 -->
+      <div class="chapter-card">
+        <div>
+          <span class="chapter-badge">Chapter 1</span>
+          <h2 class="chapter-title">Fundamentals &amp; Selectors</h2>
+          <p class="chapter-desc">Exploring rules of CSS Specificity, advanced attribute selectors, and structural pseudo-classes/elements.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex1_1_specificity.html" class="exercise-link">
+              <span>Specificity Challenge</span>
+              <span class="exercise-num">Ex 1.1</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex1_2_attribute_selectors.html" class="exercise-link">
+              <span>Attribute Selectors</span>
+              <span class="exercise-num">Ex 1.2</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex1_3_pseudo_elements.html" class="exercise-link">
+              <span>Pseudos &amp; Elements</span>
+              <span class="exercise-num">Ex 1.3</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Chapter 2 -->
+      <div class="chapter-card">
+        <div>
+          <span class="chapter-badge">Chapter 2</span>
+          <h2 class="chapter-title">Box Model &amp; Positioning</h2>
+          <p class="chapter-desc">Calculating dimensions under content-box/border-box, and testing static, relative, absolute, fixed, and sticky shifts.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex2_1_box_model.html" class="exercise-link">
+              <span>Box Model Sizing</span>
+              <span class="exercise-num">Ex 2.1</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex2_2_positioning.html" class="exercise-link">
+              <span>Positioning Showcase</span>
+              <span class="exercise-num">Ex 2.2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Chapter 3 -->
+      <div class="chapter-card">
+        <div>
+          <span class="chapter-badge">Chapter 3</span>
+          <h2 class="chapter-title">Flexbox Layout</h2>
+          <p class="chapter-desc">Building adaptive card grids and responsive navigation headers with animated hamburger menus.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex3_1_flexbox_cards.html" class="exercise-link">
+              <span>Flexbox Card Grid</span>
+              <span class="exercise-num">Ex 3.1</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex3_2_flexbox_navbar.html" class="exercise-link">
+              <span>Flexbox Responsive Nav</span>
+              <span class="exercise-num">Ex 3.2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Chapter 4 -->
+      <div class="chapter-card">
+        <div>
+          <span class="chapter-badge">Chapter 4</span>
+          <h2 class="chapter-title">CSS Grid Layout</h2>
+          <p class="chapter-desc">Managing advanced layout templates using named areas and crafting a complete fixed admin dashboard structure.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex4_1_grid_basic.html" class="exercise-link">
+              <span>Basic Grid Layout</span>
+              <span class="exercise-num">Ex 4.1</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex4_2_grid_dashboard.html" class="exercise-link">
+              <span>Grid Admin Dashboard</span>
+              <span class="exercise-num">Ex 4.2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Chapter 5 -->
+      <div class="chapter-card">
+        <div>
+          <span class="chapter-badge">Chapter 5</span>
+          <h2 class="chapter-title">Responsive Design</h2>
+          <p class="chapter-desc">Designing fluid image galleries with modal navigations, and typography modules fluidly scaling using math clamps.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex5_1_responsive_gallery.html" class="exercise-link">
+              <span>Responsive Gallery</span>
+              <span class="exercise-num">Ex 5.1</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex5_2_fluid_typography.html" class="exercise-link">
+              <span>Fluid Typography Scale</span>
+              <span class="exercise-num">Ex 5.2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Chapter 6 -->
+      <div class="chapter-card">
+        <div>
+          <span class="chapter-badge">Chapter 6</span>
+          <h2 class="chapter-title">Transitions &amp; Animations</h2>
+          <p class="chapter-desc">Coding 3D transitions for interactive cards and keyframe animators like spinners, bouncing effects, and typing cursors.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex6_1_interactive_card_flip.html" class="exercise-link">
+              <span>Interactive 3D Card Flip</span>
+              <span class="exercise-num">Ex 6.1</span>
+            </a>
+          </li>
+          <li>
+            <a href="exercises/ex6_2_animation_showcase.html" class="exercise-link">
+              <span>CSS Animation Showcase</span>
+              <span class="exercise-num">Ex 6.2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Chapter 7 -->
+      <div class="chapter-card" style="grid-column: span 1; justify-self: stretch;">
+        <div>
+          <span class="chapter-badge">Chapter 7</span>
+          <h2 class="chapter-title">Advanced CSS Techniques</h2>
+          <p class="chapter-desc">Creating customized light, dark, and colorful web themes dynamically switching CSS custom variable properties.</p>
+        </div>
+        <ul class="exercise-list">
+          <li>
+            <a href="exercises/ex7_1_theme_switcher.html" class="exercise-link">
+              <span>Theme Switcher Panel</span>
+              <span class="exercise-num">Ex 7.1</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

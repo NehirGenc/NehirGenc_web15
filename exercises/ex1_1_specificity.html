@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 1.1: Specificity Challenge — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .demo-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+      padding: 2.5rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    /* Specificity Demonstration Rules */
+    /* 1. Element Selector - Specificity (0, 0, 1) */
+    p.demo-text {
+      color: #3b82f6; /* Blue */
+    }
+    
+    /* 2. Class Selector - Specificity (0, 1, 0) */
+    .highlight {
+      color: #10b981; /* Green */
+    }
+    
+    /* 3. ID Selector - Specificity (1, 0, 0) */
+    #special {
+      color: #ef4444; /* Red */
+    }
+    
+    .specificity-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+    .specificity-table th, .specificity-table td {
+      border: 1px solid var(--border-color);
+      padding: 0.75rem;
+      text-align: left;
+    }
+    .specificity-table th {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--text-white);
+    }
+    .badge-color {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge-red { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 1: Fundamentals</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 1.1: Selector Specificity Challenge</h1>
+    </header>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Live Preview</h2>
+        <div class="demo-box">
+          <p id="special" class="highlight demo-text" style="font-size: 1.5rem; font-weight: 600;">
+            This is a special paragraph.
+          </p>
+        </div>
+        <p>The text above is colored using CSS selectors. Inspect it to see which color wins!</p>
+      </div>
+
+      <div class="card">
+        <h2>How Specificity Works</h2>
+        <p>CSS Specificity determines which styling rule is applied to an element when multiple rules target it. The selector with the highest weight wins:</p>
+        
+        <table class="specificity-table">
+          <thead>
+            <tr>
+              <th>Selector</th>
+              <th>Specificity</th>
+              <th>Proposed Color</th>
+              <th>Applied?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>p.demo-text</code> (Element)</td>
+              <td>(0, 0, 1)</td>
+              <td><span class="badge-color badge-blue">Blue</span></td>
+              <td>No (Lowest)</td>
+            </tr>
+            <tr>
+              <td><code>.highlight</code> (Class)</td>
+              <td>(0, 1, 0)</td>
+              <td><span class="badge-color badge-green">Green</span></td>
+              <td>No (Medium)</td>
+            </tr>
+            <tr style="background: rgba(239, 68, 68, 0.05);">
+              <td><strong><code>#special</code> (ID)</strong></td>
+              <td><strong>(1, 0, 0)</strong></td>
+              <td><span class="badge-color badge-red">Red</span></td>
+              <td><strong>Yes (Highest)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+      <h2>Applied Code</h2>
+      <pre><code>&lt;!-- HTML Structure --&gt;
+&lt;p id="special" class="highlight demo-text"&gt;This is a special paragraph.&lt;/p&gt;
+
+&lt;!-- CSS Rules --&gt;
+p.demo-text {
+  color: blue;    /* Element selector (0,0,1) */
+}
+
+.highlight {
+  color: green;   /* Class selector   (0,1,0) */
+}
+
+#special {
+  color: red;     /* ID selector      (1,0,0) - WINS! */
+}</code></pre>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

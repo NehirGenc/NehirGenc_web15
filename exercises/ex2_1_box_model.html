@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 2.1: Box Model Sizing — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    
+    .box-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    /* Box Model Styles */
+    .demo-box {
+      width: 300px;
+      height: 150px;
+      padding: 20px;
+      margin: 30px;
+      font-weight: 700;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+      font-size: 1.25rem;
+    }
+    
+    /* 1. Default content-box */
+    .box-content {
+      box-sizing: content-box;
+      border: 5px solid var(--blue);
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+    }
+    
+    /* 2. border-box */
+    .box-border {
+      box-sizing: border-box;
+      border: 5px solid var(--red);
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+    
+    .math-list {
+      list-style-type: none;
+      padding: 0;
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+    
+    .math-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .math-list li:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      color: var(--text-white);
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 2: Box Model</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 2.1: Box Model Calculation</h1>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2>Specification Parameters</h2>
+      <p>Both boxes below are defined with: <code>width: 300px; height: 150px; padding: 20px; border-width: 5px; margin: 30px;</code> but use different <code>box-sizing</code> properties.</p>
+    </div>
+
+    <div class="comparison-grid">
+      
+      <!-- Content Box -->
+      <div class="box-card">
+        <h2 style="color: var(--blue);">content-box (Default)</h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">Width applies ONLY to content. Padding & borders expand the box.</p>
+        
+        <div class="demo-box box-content">
+          350px Rendered
+        </div>
+        
+        <ul class="math-list">
+          <li><span>Declared Content Width</span><span>300px</span></li>
+          <li><span>Padding (Left + Right: 20px x 2)</span><span>+ 40px</span></li>
+          <li><span>Border (Left + Right: 5px x 2)</span><span>+ 10px</span></li>
+          <li><span>Total Element Visual Width</span><span>350px</span></li>
+          <li><span>Margin Space (30px x 2)</span><span>+ 60px</span></li>
+          <li><span>Total Layout Footprint</span><span>410px</span></li>
+        </ul>
+      </div>
+      
+      <!-- Border Box -->
+      <div class="box-card">
+        <h2 style="color: var(--red);">border-box</h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">Width includes padding & borders. Content area shrinks to fit.</p>
+        
+        <div class="demo-box box-border">
+          300px Rendered
+        </div>
+        
+        <ul class="math-list">
+          <li><span>Declared Layout Width</span><span>300px</span></li>
+          <li><span>Padding (Left + Right: 20px x 2)</span><span>(Included in 300px)</span></li>
+          <li><span>Border (Left + Right: 5px x 2)</span><span>(Included in 300px)</span></li>
+          <li><span>Calculated Inner Content Width</span><span>250px</span></li>
+          <li><span>Margin Space (30px x 2)</span><span>+ 60px</span></li>
+          <li><span>Total Layout Footprint</span><span>360px</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+      <h2>Developer Recommendation</h2>
+      <p>Using <code>box-sizing: border-box</code> is highly recommended for all elements because it makes layout math more intuitive. It prevents elements from overflowing their parent containers when borders or paddings are added. Many modern CSS resets include the following global declaration:</p>
+      <pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

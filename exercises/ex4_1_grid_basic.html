@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 4.1: Basic Grid Layout — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* CSS Grid Container Setup */
+    .grid-container {
+      display: grid;
+      grid-template-areas:
+        "header header header"
+        "sidebar content rightbar"
+        "footer footer footer";
+      grid-template-columns: 1.2fr 3.6fr 1.2fr;
+      grid-template-rows: auto 1fr auto;
+      min-height: 500px;
+      gap: 20px;
+      margin: 1.5rem 0;
+    }
+    
+    .grid-area {
+      padding: 1.5rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .grid-header {
+      grid-area: header;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border-color: var(--border-hover);
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .grid-sidebar {
+      grid-area: sidebar;
+      background: rgba(255, 255, 255, 0.01);
+    }
+    
+    .grid-content {
+      grid-area: content;
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-hover);
+      min-height: 300px;
+    }
+    
+    .grid-rightbar {
+      grid-area: rightbar;
+      background: rgba(255, 255, 255, 0.01);
+    }
+    
+    .grid-footer {
+      grid-area: footer;
+      background: rgba(9, 13, 22, 0.6);
+      text-align: center;
+      padding: 1rem;
+    }
+    
+    .grid-area h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-white);
+    }
+    
+    .grid-area p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    
+    /* Responsive stacking on mobile */
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-areas:
+          "header"
+          "content"
+          "sidebar"
+          "rightbar"
+          "footer";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 4: CSS Grid</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 4.1: Basic Grid Layout</h1>
+    </header>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h2>Grid Layout Preview</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Resize the viewport below 768px to watch the 3-column layout snap into a vertical stack.</p>
+    </div>
+
+    <div class="grid-container">
+      
+      <header class="grid-area grid-header">
+        <h3>Page Header Area</h3>
+        <p>Spans the full 3 columns of the grid container.</p>
+      </header>
+      
+      <aside class="grid-area grid-sidebar">
+        <h3>Left Sidebar</h3>
+        <p>A secondary content area on the left, perfect for nav links or categorizations.</p>
+      </aside>
+      
+      <article class="grid-area grid-content">
+        <h3>Primary Content Area</h3>
+        <p>Main content area representing the largest layout span in the center grid column. Created using <code>grid-template-areas: "sidebar content rightbar"</code>.</p>
+      </article>
+      
+      <aside class="grid-area grid-rightbar">
+        <h3>Right Sidebar</h3>
+        <p>Additional sidebar widgets, ads, or secondary metrics columns.</p>
+      </aside>
+      
+      <footer class="grid-area grid-footer">
+        <h3>Page Footer Area</h3>
+        <p>Spans full width at the bottom of the grid model.</p>
+      </footer>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+</body>
+</html>

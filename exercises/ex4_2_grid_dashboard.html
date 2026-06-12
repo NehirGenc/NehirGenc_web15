@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 4.2: Grid Dashboard — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* Full height viewport grid setup */
+    .dashboard-layout {
+      display: grid;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "sidebar footer";
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: 60px 1fr 40px;
+      height: calc(100vh - 65px); /* Account for top site-nav */
+      overflow: hidden;
+      margin: 1rem 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-md);
+      background: var(--bg-dark);
+    }
+    
+    .dash-panel {
+      padding: 1.25rem;
+    }
+    
+    .dash-header {
+      grid-area: header;
+      background: rgba(9, 13, 22, 0.8);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    
+    .dash-sidebar {
+      grid-area: sidebar;
+      background: rgba(17, 24, 39, 0.4);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      overflow-y: auto;
+    }
+    
+    .dash-main {
+      grid-area: main;
+      background: rgba(255, 255, 255, 0.01);
+      overflow-y: auto;
+      padding: 2rem;
+    }
+    
+    .dash-footer {
+      grid-area: footer;
+      background: rgba(9, 13, 22, 0.9);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    /* Interactive Sidebar items */
+    .dash-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .dash-nav-link {
+      display: block;
+      padding: 0.6rem 1rem;
+      border-radius: var(--r-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .dash-nav-link:hover, .dash-nav-link.active {
+      background: var(--indigo-glow);
+      color: var(--text-white);
+      border-left: 3px solid var(--indigo);
+    }
+    
+    /* Grid Card System inside Dashboard Main */
+    .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-sm);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+    
+    .dash-card:hover {
+      border-color: var(--border-hover);
+    }
+    
+    .dash-card .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin: 0.5rem 0;
+    }
+    
+    .dash-card .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .dash-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+    
+    .dash-hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+    }
+    
+    /* Responsive overrides */
+    @media (max-width: 1024px) {
+      .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard-layout {
+        grid-template-areas:
+          "header"
+          "main"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+      
+      .dash-sidebar {
+        position: absolute;
+        left: -240px;
+        top: 125px; /* Adjust for main nav + dash header */
+        bottom: 40px;
+        width: 240px;
+        z-index: 100;
+        background: var(--bg-dark);
+        transition: var(--transition);
+      }
+      
+      .dash-sidebar.active {
+        left: 1rem;
+      }
+      
+      .dash-hamburger {
+        display: flex;
+      }
+      
+      .dashboard-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 1rem; padding-bottom: 1rem;">
+    <div class="dashboard-layout">
+      
+      <!-- Fixed Dashboard Header -->
+      <header class="dash-panel dash-header">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="dash-hamburger" id="dashMenuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-white);">Admin Dashboard</h2>
+        </div>
+        <div style="font-size: 0.88rem; color: var(--text-muted);">Welcome, <strong>Nehir Genç</strong></div>
+      </header>
+      
+      <!-- Fixed Dashboard Sidebar Drawer -->
+      <aside class="dash-panel dash-sidebar" id="dashSidebar">
+        <div>
+          <h4 style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.75rem;">Workspace</h4>
+          <nav>
+            <ul class="dash-nav">
+              <li><a href="#" class="dash-nav-link active">Overview</a></li>
+              <li><a href="#" class="dash-nav-link">Analytics</a></li>
+              <li><a href="#" class="dash-nav-link">User Manager</a></li>
+              <li><a href="#" class="dash-nav-link">System Settings</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+      
+      <!-- Scrollable Dashboard Main -->
+      <main class="dash-panel dash-main">
+        <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--text-white);">Dashboard Analytics Overview</h3>
+        
+        <!-- Dashboard Card Grid -->
+        <div class="dashboard-cards">
+          
+          <div class="dash-card">
+            <div class="stat-label">Active Users</div>
+            <div class="stat-value">1,492</div>
+            <div style="font-size: 0.8rem; color: var(--green);">+12.5% increase</div>
+          </div>
+          
+          <div class="dash-card">
+            <div class="stat-label">Server Memory</div>
+            <div class="stat-value">4.2 GB</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Allocated to clusters</div>
+          </div>
+          
+          <div class="dash-card">
+            <div class="stat-label">Request Volume</div>
+            <div class="stat-value">14.2k</div>
+            <div style="font-size: 0.8rem; color: var(--green);">99.9% success index</div>
+          </div>
+          
+          <div class="dash-card">
+            <div class="stat-label">Active Processes</div>
+            <div class="stat-value">48</div>
+            <div style="font-size: 0.8rem; color: var(--amber);">High-intensity runs</div>
+          </div>
+          
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--r-sm); background: rgba(255,255,255,0.01);">
+          <h3>Grid Dashboard Layout Mechanics</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">This panel uses CSS Grid areas to lock the sidebar drawer, top header header band, and bottom footer elements, while allowing the dashboard content area in the center to scroll independently. Layout grid columns adjust adaptively using fractional units (<code>1fr</code>) for dynamic widths.</p>
+        </div>
+      </main>
+      
+      <!-- Fixed Dashboard Footer -->
+      <footer class="dash-panel dash-footer">
+        <p>&copy; 2026 Grid Dashboard Platform. All rights reserved.</p>
+      </footer>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+  <script>
+    const dashMenuToggle = document.getElementById('dashMenuToggle');
+    const dashSidebar = document.getElementById('dashSidebar');
+    
+    dashMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dashSidebar.classList.toggle('active');
+    });
+    
+    // Close sidebar drawer if click is outside
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        if (!dashSidebar.contains(e.target) && e.target !== dashMenuToggle) {
+          dashSidebar.classList.remove('active');
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

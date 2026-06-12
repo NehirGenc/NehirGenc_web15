@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 6.1: Interactive Card Flip — Nehir Genç</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin: 1.5rem 0;
+    }
+    
+    /* 3D Perspective Card Container */
+    .flip-card-container {
+      perspective: 1000px;
+      height: 380px;
+      cursor: pointer;
+    }
+    
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: var(--r-md);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    /* Hover micro-animation hinting interactivity */
+    .flip-card-container:hover .flip-card:not(.flipped) {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(99,102,241,0.25);
+    }
+    
+    /* Flip rule */
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+    
+    /* Front and Back Card Faces */
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden; /* Critical: hides back face when flipped */
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card-front {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    
+    .card-back {
+      background: linear-gradient(135deg, #1e1b4b 0%, #31108f 100%);
+      color: var(--text-white);
+      transform: rotateY(180deg); /* Prep the back face rotation */
+      border-color: var(--border-hover);
+    }
+    
+    .card-graphic {
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .card-details {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .card-details h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-white);
+    }
+    
+    .card-details p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    
+    .back-content {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    
+    .back-content h3 {
+      color: var(--text-white);
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+    
+    .back-content ul {
+      list-style-position: inside;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    @media (max-width: 900px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <a class="logo" href="../index.html">Nehir Genç <span>&amp;</span> CSS</a>
+      <ul>
+        <li><a href="../index.html">← Back to Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 2rem;">
+    <header class="page-header" style="padding: 2rem 0;">
+      <span style="color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Chapter 6: Transitions & Animations</span>
+      <h1 style="font-size: 2.2rem; margin-top: 0.5rem;">Exercise 6.1: Interactive Card Flip</h1>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem; text-align: center;">
+      <h2>3D Interactive Cards</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Click on any card to flip it and reveal detailed syllabus modules.</p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="card-grid">
+      
+      <!-- Card 1 -->
+      <div class="flip-card-container">
+        <div class="flip-card">
+          <!-- Front Face -->
+          <div class="card-face card-front">
+            <div class="card-graphic" style="background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%);">
+              <span style="font-size: 4rem;">🎨</span>
+            </div>
+            <div class="card-details">
+              <div>
+                <h3>Frontend Graphics</h3>
+                <p>Styling user layouts, mapping vector curves, and optimizing image delivery.</p>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--indigo); font-weight: 600; text-transform: uppercase;">Click to Flip</span>
+            </div>
+          </div>
+          <!-- Back Face -->
+          <div class="card-face card-back">
+            <div class="back-content">
+              <div>
+                <h3>Syllabus Core</h3>
+                <ul>
+                  <li>Vector Graphic Mapping (SVG)</li>
+                  <li>Responsive Encoding Logic</li>
+                  <li>CSS Variables & Specificity</li>
+                  <li>Fluid Typographic Scales</li>
+                </ul>
+              </div>
+              <button class="btn btn-outline" style="width: 100%; border-color: rgba(255,255,255,0.2);">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="flip-card-container">
+        <div class="flip-card">
+          <!-- Front Face -->
+          <div class="card-face card-front">
+            <div class="card-graphic" style="background: radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%);">
+              <span style="font-size: 4rem;">⚡</span>
+            </div>
+            <div class="card-details">
+              <div>
+                <h3>Animation Engines</h3>
+                <p>CSS transitions, custom cubic-bezier properties, and keyframe animations.</p>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--violet); font-weight: 600; text-transform: uppercase;">Click to Flip</span>
+            </div>
+          </div>
+          <!-- Back Face -->
+          <div class="card-face card-back">
+            <div class="back-content">
+              <div>
+                <h3>Syllabus Core</h3>
+                <ul>
+                  <li>Transitions & Transforms</li>
+                  <li>Keyframe Animation Rules</li>
+                  <li>Easing Parameter Scales</li>
+                  <li>Performance Optimization</li>
+                </ul>
+              </div>
+              <button class="btn btn-outline" style="width: 100%; border-color: rgba(255,255,255,0.2);">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="flip-card-container">
+        <div class="flip-card">
+          <!-- Front Face -->
+          <div class="card-face card-front">
+            <div class="card-graphic" style="background: radial-gradient(circle, rgba(16,185,129,0.25) 0%, transparent 70%);">
+              <span style="font-size: 4rem;">💻</span>
+            </div>
+            <div class="card-details">
+              <div>
+                <h3>System Architecture</h3>
+                <p>Virtual server hosting setups, custom database pipelines, and deployments.</p>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--green); font-weight: 600; text-transform: uppercase;">Click to Flip</span>
+            </div>
+          </div>
+          <!-- Back Face -->
+          <div class="card-face card-back">
+            <div class="back-content">
+              <div>
+                <h3>Syllabus Core</h3>
+                <ul>
+                  <li>VPS Server Configuration</li>
+                  <li>Let's Encrypt SSL Validation</li>
+                  <li>Continuous Uptime Metrics</li>
+                  <li>Database Migration Schedules</li>
+                </ul>
+              </div>
+              <button class="btn btn-outline" style="width: 100%; border-color: rgba(255,255,255,0.2);">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nehir Genç — WSEI University — Exercises 15</p>
+    </div>
+  </footer>
+
+  <script>
+    const flipCards = document.querySelectorAll('.flip-card');
+    
+    flipCards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+      
+      // Stop propagation if click hits buttons inside card back
+      const btns = card.querySelectorAll('.btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          alert('Details button clicked! Card flip propagation was stopped.');
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
